@@ -108,7 +108,7 @@ class RealWeatherService:
         :raises ConnectionError: if the geocoding service is unreachable or connection fails
         """
         normalized_name = name.strip().lower()
-
+        # Query parameters for the geocoding API request
         params = {
             "name": name,
             "count": 1,
