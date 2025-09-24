@@ -2,7 +2,7 @@ import re
 
 # Regex for the cleaning unwanted characters.So like that Only letters, digits, whitespace, dash, dot and comma stays
 # ^ here negates the terms inside bracket
-_CITY_CLEAN_RE = re.compile(r"[^\w\s\-\.,]", flags=re.UNICODE)
+_CITY_CLEAN_RE = re.compile(r"[^\w\s\-.,]", flags=re.UNICODE)
 
 # Validates city names.There should be at least 4 characters.Allows only letters(including Turkish), spaces or dash
 # r here means raw string literal,that r tells Python not to treat backslashes \ as escape characters
