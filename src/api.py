@@ -94,7 +94,7 @@ class RealWeatherService:
             """
         try:
             return self.CODE_MAP.get(int(code), f"Code {code}")
-        except Exception:
+        except (ValueError, TypeError):
             return "partly cloudy"
 
 
@@ -231,7 +231,13 @@ class RealWeatherService:
 
         # If for some reason there is no forecast data is available at the moment,today's temperature is set up instead
         if not daily_list:
-            daily_list = [DailyForecast(day=date.today(), tmin=float(temp_c), tmax=float(temp_c), description=cur_desc)]
+            daily_list = [DailyForecast(
+                day=date.today(),
+                tmin=float(temp_c),
+                tmax=float(temp_c),
+                description=cur_desc,
+                weathercode=cur_code
+            )]
 
         # Wraps everything into the model objects
         city = City(name=name_hint, lat=lat, lon=lon)
