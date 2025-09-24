@@ -155,6 +155,7 @@ class RealWeatherService:
         :raises LookupError: if the forecast data cannot be parsed or is missing
         :raises ConnectionError: if the weather service is unreachable or request fails
         """
+        # Query parameters for the weather API request
         params = {
             "latitude": lat,
             "longitude": lon,
