@@ -206,16 +206,17 @@ class RealWeatherService:
                 weather_code = codes[i]
             else:
                 weather_code = None
-            # If a weather code exists, convert it into readable description
-            if weather_code is not None:
-                day_description = self.weather_description_from_code(weather_code)
-            else:
-                day_description = cur_desc
             # Convert the weather_code to an integer
             if weather_code is not None:
                 weather_code = int(weather_code)
             else:
                 weather_code = None
+            # If a weather code exists, convert it into readable description
+            if weather_code is not None:
+                day_description = self.weather_description_from_code(weather_code)
+            else:
+                day_description = cur_desc
+
 
             # Create a DailyForecast object with the parsed data
             daily_list.append(
